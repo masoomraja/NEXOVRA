@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: nexovra-backend
+  
+  datasource:
+    url: jdbc:h2:mem:nexovra_db;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your-email@gmail.com
+    password: your-app-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# JWT Configuration
+jwt:
+  secret: nexovra_secret_key_for_production_use_only
+  expiration: 86400000 # 24 hours
+
+# ML Service Configuration
+ml-service:
+  url: http://localhost:8000
+
+# Alert Configuration
+alert:
+  email:
+    enabled: true
+  slack:
+    enabled: true
+    webhook-url: https://hooks.slack.com/services/your/slack/webhook
+
+# System Settings
+system:
+  anomaly-threshold: -0.5
+  critical-threshold: -0.8

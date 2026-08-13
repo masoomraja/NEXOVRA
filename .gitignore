@@ -1,0 +1,32 @@
+# Java build outputs
+backend/target/
+backend/.mvn/
+backend/*.jar
+backend/*.war
+
+# Node dependencies and build outputs
+frontend/node_modules/
+frontend/dist/
+frontend/.svelte-kit/
+frontend/build/
+
+# Python caches and local model files
+ml-service/__pycache__/
+ml-service/*.pyc
+ml-service/*.pyo
+ml-service/*.pyd
+ml-service/.pytest_cache/
+ml-service/.venv/
+ml-service/venv/
+ml-service/isolation_forest.pkl
+
+# IDE and System Files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+.DS_Store
+Thumbs.db

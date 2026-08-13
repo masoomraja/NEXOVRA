@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: nexovra-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: nexovra_db
+      MYSQL_USER: nexovra_user
+      MYSQL_PASSWORD: nexovra_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - nexovra-network
+
+  # Backend Service (Java Spring Boot)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nexovra-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/nexovra_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=nexovra_user
+      - SPRING_DATASOURCE_PASSWORD=nexovra_password
+      - ML_SERVICE_URL=http://ml-service:8000
+    depends_on:
+      - mysql
+    networks:
+      - nexovra-network
+
+  # Python ML Service (separate service)
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: nexovra-ml-service
+    ports:
+      - "8000:8000"
+    networks:
+      - nexovra-network
+
+  # Frontend Service (React Dashboard)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nexovra-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - nexovra-network
+
+volumes:
+  mysql_data:
+
+networks:
+  nexovra-network:
+    driver: bridge
